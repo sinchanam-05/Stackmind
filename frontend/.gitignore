@@ -1,0 +1,14 @@
+# Standard editor files
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.vscode/*
+.idea/
+
+# Potential build output if you later use a bundler (like webpack or esbuild)
+/dist
+/build
+/temp
+
+# Node modules (if you add front-end dependencies like Babel, etc.)
+/node_modules

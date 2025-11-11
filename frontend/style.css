@@ -1,0 +1,131 @@
+/* Base Styling */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6f9; /* Light background */
+  color: #333;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+/* Header */
+header {
+  background-color: #0e1a2f; /* Dark header bar */
+  color: #ffffff;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+/* Search Bar */
+.search-bar {
+  margin: 25px 0;
+  text-align: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.3s;
+}
+
+.search-input:focus {
+  border-color: #2b78e4;
+  outline: none;
+}
+
+.count-text {
+  margin-top: 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* Query Cards */
+.query-list {
+  display: grid;
+  gap: 20px;
+}
+
+.query-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #f69436;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.query-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.12);
+}
+
+.query-title {
+  color: #1a428a;
+  margin-top: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.query-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.source-link a {
+  color: #2b78e4; /* Link blue */
+  text-decoration: none;
+}
+
+.source-link a:hover {
+  text-decoration: underline;
+}
+
+/* Code Snippet Preview */
+.snippet-preview {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.snippet-preview code {
+  display: block;
+  background-color: #eef1f5;
+  padding: 10px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 50px;
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  color: #777;
+  grid-column: 1 / -1;
+}

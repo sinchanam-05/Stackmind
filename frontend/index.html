@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>StackMind AI Dashboard</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body ng-app="StackMindApp" ng-controller="DashboardController">
+    <header>
+      <h1>StackMind Knowledge Base 🧠</h1>
+    </header>
+
+    <div class="container">
+      <div class="search-bar">
+        <input
+          type="text"
+          ng-model="searchQuery"
+          placeholder="🔍 Search saved queries by title or URL..."
+          class="search-input"
+        />
+        <p class="count-text">
+          Displaying {{ (queries | filter: searchQuery).length }} of {{
+          queries.length }} total saved queries.
+        </p>
+      </div>
+
+      <div class="query-list">
+        <div
+          class="query-card"
+          ng-repeat="query in queries | filter: searchQuery | orderBy: '-timestamp'"
+        >
+          <h3 class="query-title">{{ query.title }}</h3>
+          <div class="query-details">
+            <p class="source-link">
+              Source:
+              <a href="{{ query.url }}" target="_blank">StackOverflow URL</a>
+            </p>
+            <p class="timestamp">
+              Saved: {{ query.timestamp | date:'medium' }}
+            </p>
+          </div>
+          <div class="snippet-preview">
+            <pre><code>{{ query.snippet || 'No snippet preview available.' }}</code></pre>
+          </div>
+        </div>
+
+        <div
+          class="empty-state"
+          ng-if="(queries | filter: searchQuery).length === 0"
+        >
+          <p>
+            No queries found matching "{{ searchQuery }}". Try a different
+            search term.
+          </p>
+        </div>
+
+        <div class="empty-state" ng-if="queries.length === 0 && !searchQuery">
+          <p>
+            Your knowledge base is currently empty. Visit StackOverflow to start
+            saving!
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
